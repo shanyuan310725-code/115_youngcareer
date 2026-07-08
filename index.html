@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C5EWY442DS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-C5EWY442DS');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>翻轉你的世界地圖 - 全球移動潛能探索</title>
@@ -64,7 +74,7 @@
             z-index: 10;
         }
 
-        /* 🎯 品牌列純淨版：只保留最純粹的 LOGO */
+        /* 品牌列純淨版：只保留最純粹的 LOGO */
         .nty-global-brand-header {
             position: absolute;
             top: 24px;
@@ -84,12 +94,11 @@
             filter: brightness(1.05);
         }
 
-        /* 🎯 100% 復刻範例：完全恢復最原始、乾淨的 space-between 骨架與內襯 */
         .screen { 
             display: none; 
             flex: 1; 
             flex-direction: column; 
-            padding: 55px 26px 32px 26px; /* 頂部預留品牌列空間，底部完完全全復刻範例留白 */
+            padding: 55px 26px 32px 26px; 
             justify-content: space-between; 
             min-height: 100%; 
         }
@@ -346,7 +355,6 @@
                     09.05 <span class="vi-time-tag">六</span>
                     <span style="font-size:0.85rem; font-weight:normal; color:#a5b4fc; margin-left: auto;">14:20 - 15:50</span>
                 </div>
-                <!-- 🎯 地點資訊精確調整 -->
                 <div id="dynamic-venue-display" style="font-size:0.82rem; color:#94a3b8; margin-bottom:6px;">📍 地點：新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)</div>
                 
                 <div class="vi-dialogue-flow">
@@ -361,7 +369,7 @@
 
         <!-- 行動功能區 -->
         <div class="action-group animate-delay-2" style="display:flex; flex-direction:column; width:100%; margin-top: 5px;">
-            <a id="dynamic-signup-link" href="#" target="_blank" class="btn-vi-gate">探索完成，免費報名卡位 🎫</a>
+            <a id="dynamic-signup-link" href="#" target="_blank" class="btn-vi-gate" onclick="trackSignupClick()">探索完成，免費報名卡位 🎫</a>
             <button class="btn-vi-share-trigger" onclick="handleShareAction()">
                 <span>分享我的移動特質 🔗</span>
             </button>
@@ -372,7 +380,6 @@
 </div>
 
 <script>
-    // 🎯 JavaScript 動態地點變數同步修訂
     const DYNAMIC_VENUE_NAME = "新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)"; 
     const OFFICIAL_SIGNUP_URL = "https://forms.gle/7UvizfQTV8dnPP529";
 
@@ -396,7 +403,25 @@
         goNext('screen-start');
     }
 
+    // 🎯 GA4 報名按鈕點擊追蹤
+    function trackSignupClick() {
+        if (typeof gtag === 'function') {
+            gtag('event', 'click_signup', {
+                'event_category': 'Engagement',
+                'event_label': '免費報名卡位'
+            });
+        }
+    }
+
     function handleShareAction() {
+        // 🎯 GA4 分享按鈕點擊追蹤
+        if (typeof gtag === 'function') {
+            gtag('event', 'click_share', {
+                'event_category': 'Engagement',
+                'event_label': currentRoleTitle || '分享行動'
+            });
+        }
+
         const baseUrl = window.location.href.split('?')[0];
         const shareTitle = "翻轉你的世界地圖 - 測驗結果";
         const shareText = `我在「翻轉你的世界地圖」解鎖了超可愛移動特質：${currentRoleTitle}！快來開箱你的全球職人魂，115/9/5 一起卡位謝哲青與蘇盈如的名人對談！\n講座地點：${DYNAMIC_VENUE_NAME}\n探索連結：`;
@@ -439,7 +464,7 @@
             case 'ABA':
                 title = "【 築路小狐 】";
                 imgSrc = "築路小狐.png";
-                desc = "幕後低調、沉穩，擁有極其扎實且深厚的人文底蘊，堅信知識與眼界累積的力量。你就像『築路小狐』，務實行動、不只想像未來，更重視當下能做的具體細節，一步步搭建穩固的道路。9/5 來到現場近距離傾聽謝哲青博覽群書、行走五大洲的移動歷程，你將開箱如何把看似無用的文化體驗，提煉為跨國發展時使用最堅固的個人硬實力。";
+                desc = "幕後低調、沉穩，擁有極其扎實且深厚的人文底蘊，堅信知識與眼界累積的力量。你就像『築路小狐』，務實行動、不只想像未來，更重視當下能做的具體細節，一步步搭建穩固的道路。9/5 來到現場近距離傾聽金鐘大師博覽群書、行走五大洲的移動歷程，你將開箱如何把看似無用的文化體驗，提煉為跨國發展時使用最堅固的個人硬實力。";
                 break;
                 
             case 'ABB':
@@ -456,7 +481,7 @@
                 
             case 'BAB':
                 title = "【 觀海小龜 】";
-                imgSrc = "觀海小龜.png";
+                imgSrc = "觀海小龜.png"; 
                 desc = "你自帶宏觀的長遠視野與卓越的溝通整合能力，懂得如何保持沉穩細膩，在平靜中找到前進的方向。你就像冷靜的『觀海小龜』，致力於解開跨國市場的真實標準。9/5 對談將為您提供最務實的國際職涯戰略，協助您將這股溫和堅定的力量，轉化為國際招募實務中的核心競爭優勢。";
                 break;
                 
@@ -464,7 +489,7 @@
             case 'BBB': 
                 title = "【 宇宙觀察鳥 】";
                 imgSrc = "宇宙觀察鳥.png"; 
-                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前前進方向。";
+                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前進方向。";
                 break;
         }
 
@@ -473,9 +498,17 @@
         document.getElementById('result-title').innerHTML = title;
         document.getElementById('result-desc').innerHTML = desc;
         
-        // 🎯 確保結果頁地點動態變數更新
         document.getElementById('dynamic-venue-display').innerText = `📍 地點：${DYNAMIC_VENUE_NAME}`;
         document.getElementById('dynamic-signup-link').href = OFFICIAL_SIGNUP_URL;
+
+        // 🎯 GA4 測驗完成與特質產出追蹤
+        if (typeof gtag === 'function') {
+            gtag('event', 'generate_result', {
+                'event_category': 'Quiz',
+                'event_label': title,
+                'path_key': finalPathKey
+            });
+        }
         
         goNext('screen-result');
     }
