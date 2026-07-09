@@ -12,7 +12,7 @@
     </script>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>翻轉你的世界地圖 - 全球移動潛能探索</title>
     <style>
         :root {
@@ -97,6 +97,7 @@
             padding: 10px 24px 28px 24px; 
             justify-content: space-between; 
             width: 100%;
+            height: auto;
         }
 
         .screen#screen-result.active {
@@ -132,6 +133,7 @@
             margin: 0 auto 12px auto;
             text-align: center;
             position: relative;
+            height: auto;
         }
 
         .vi-stage-banner {
@@ -171,9 +173,9 @@
         }
         .vi-result-text-body { font-size: 0.95rem; line-height: 1.7; color: #cbd5e1; text-align: left; padding: 0 4px; margin-bottom: 5px; word-break: break-all; }
         .vi-layout-card .vi-result-text-body { font-size: 0.88rem; line-height: 1.6; }
-        .vi-title-text-simple { font-size: 1.35rem; font-weight: bold; text-align: center; color: #ffffff; margin: 8px 0; letter-spacing: 1px; }
+        .vi-title-text-simple { font-size: 1.35rem; font-weight: bold; text-align: center; color: #ffffff; margin: 8px 0; letter-spacing: 1px; word-break: keep-all; }
         
-        .vi-options-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+        .vi-options-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; height: auto; }
         
         .btn-vi-option { 
             background: rgba(255, 255, 255, 0.02); 
@@ -185,6 +187,10 @@
             cursor: pointer; 
             text-align: left; 
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            height: auto;
+            word-break: keep-all;
+            overflow-wrap: break-word;
         }
         .btn-vi-option:hover { 
             background: rgba(255, 255, 255, 0.05); 
@@ -285,6 +291,19 @@
             word-break: keep-all;
             letter-spacing: 0.02em;
         }
+
+        /* 📱 手機端適應性優化排版矩陣 */
+        @media (max-width: 480px) {
+            body { padding: 6px; }
+            #game-container { border-radius: 20px; }
+            .screen { padding: 8px 16px 20px 16px; gap: 10px; }
+            .vi-title-text-simple { font-size: 1.18rem; margin: 4px 0; }
+            .vi-options-stack { gap: 10px; }
+            .btn-vi-option { padding: 12px 14px; font-size: 0.88rem; }
+            .btn-vi-option span { font-size: 0.72rem !important; }
+            .vi-desc { font-size: 0.88rem; margin: 8px auto 16px auto; }
+            .btn-vi-gate, .btn-vi-share-trigger, .btn-vi-retry { padding: 13px; font-size: 0.95rem; }
+        }
     </style>
 </head>
 <body>
@@ -333,7 +352,7 @@
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">跨界能力站穩腳步</div>
             <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
-            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底淵與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
+            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底蘊與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
             <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q3')">🤝 <strong>靠敏銳靈活的跨文化理解與溝通資源力</strong><br><span style="font-size:0.75rem; color:#64748b;">「擅長資源整合與跨部門溝通，能夠靈活調適身心並適應各種高強度的變局。」</span></button>
         </div>
     </div>
@@ -348,7 +367,7 @@
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">決策的核心依據</div>
             <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">當你一個人面對瞬息萬變的國際招募實務或海外生活挑戰，在關鍵的決勝時刻，你通常傾向依靠什麼做判斷？</p>
-            <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b;">「相信自己走過的路、吃過的苦都有意義。我會從過去靈魂碰撞的文化體驗中提煉直覺，做出無法被複製的獨特決策。」</span></button>
+            <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b;">「相信自己走過路的、吃過的苦都有意義。我會從過去靈魂碰撞的文化體驗中提煉直覺，做出無法被複製的獨特決策。」</span></button>
             <button class="btn-vi-option" onclick="processFinalResult('B')">🛡️ <strong>透過不同管道蒐集所需資訊</strong><br><span style="font-size:0.75rem; color:#64748b;">「比起單憑直覺，我更信任數據與情報。我會廣泛調研各國的求職框架、市場真實標準，用最務實的資訊控管每一次佈局。」</span></button>
         </div>
     </div>
@@ -368,7 +387,8 @@
             <div class="vi-layout-card">
                 <div class="vi-card-time">
                     09.05 <span class="vi-time-tag">六</span>
-                    <span style="font-size:0.85rem; font-weight:normal; color:#a5b4fc; margin-left: auto;">14:20 - 15:50</span>
+                    <!-- 🚀 講座卡片時間修正為 14:00 - 16:00 -->
+                    <span style="font-size:0.85rem; font-weight:normal; color:#a5b4fc; margin-left: auto;">14:00 - 16:00</span>
                 </div>
                 <div id="dynamic-venue-display" style="font-size:0.82rem; color:#94a3b8; margin-bottom:6px;">📍 地點：新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)</div>
                 
@@ -428,7 +448,6 @@
         goNext('screen-start');
     }
 
-    // 🎯 GA4 報名按鈕點擊追蹤
     function trackSignupClick() {
         if (typeof gtag === 'function') {
             gtag('event', 'click_signup', {
@@ -439,7 +458,6 @@
     }
 
     function handleShareAction() {
-        // 🎯 GA4 分享按鈕點擊追蹤
         if (typeof gtag === 'function') {
             gtag('event', 'click_share', {
                 'event_category': 'Engagement',
@@ -449,7 +467,8 @@
 
         const baseUrl = window.location.href.split('?')[0];
         const shareTitle = "翻轉你的世界地圖 - 測驗結果";
-        const shareText = `我在「翻轉你的世界地圖」解鎖了超可愛移動特質：${currentRoleTitle}！快來開箱你的全球職人魂，115/9/5 一起卡位謝哲青與蘇盈如的名人對談！\n講座地點：${DYNAMIC_VENUE_NAME}\n探索連結：`;
+        // 🚀 分享文案時間同步修正為 14:00-16:00
+        const shareText = `我在「翻轉你的世界地圖」解鎖了超可愛移動特質：${currentRoleTitle}！快來開箱你的全球職人魂，115/9/5 一起卡位解鎖 14:00-16:00 謝哲青與蘇盈如的名人對談！\n講座地點：${DYNAMIC_VENUE_NAME}\n探索連結：`;
 
         if (navigator.share) {
             navigator.share({ title: shareTitle, text: shareText, url: baseUrl })
@@ -459,7 +478,7 @@
             navigator.clipboard.writeText(`${shareText}\n${baseUrl}`).then(() => {
                 alert('完整特質文案與連結已成功複製到您的剪貼簿！快去貼上分享吧！✨');
             }).catch(() => {
-                alert('複製連結failed，請直接複製瀏覽器網址列連結進行分享。');
+                alert('複製連結失敗，請直接複製瀏覽器網址列連結進行分享。');
             });
         }
     }
@@ -494,7 +513,7 @@
                 
             case 'ABB':
                 title = "【 轉譯小龍 】";
-                imgSrc = "轉譯小龍.png";
+                imgSrc = "轉譯小龍.png"; 
                 desc = "你擁有天生的數位敘事力與敏銳的觀察眼界，能將複雜的資訊轉化為清晰易懂的內容。你就像『轉譯小龍』，擅長彈性整合，即使在資訊量處在超載時也能保持能量與創造力。9/5 來到名人對談講座，跟著前輩們一起探討如何憑藉國際視野與跨界整合，在瀚海的國際職涯地圖中精準定位。";
                 break;
                 
@@ -526,7 +545,6 @@
         document.getElementById('dynamic-venue-display').innerText = `📍 地點：${DYNAMIC_VENUE_NAME}`;
         document.getElementById('dynamic-signup-link').href = OFFICIAL_SIGNUP_URL;
 
-        // 🎯 GA4 測驗完成與特質產出追蹤
         if (typeof gtag === 'function') {
             gtag('event', 'generate_result', {
                 'event_category': 'Quiz',
