@@ -36,7 +36,7 @@
             justify-content: center; 
             align-items: center; 
             min-height: 100vh; 
-            padding: 15px;
+            padding: 12px;
             position: relative;
             overflow-x: hidden;
         }
@@ -58,15 +58,13 @@
         }
 
         #game-container { 
-            width: 100%; max-width: 440px; height: 88vh; 
+            width: 100%; max-width: 440px; 
+            min-height: 80vh;
             background: var(--nty-dark-card); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
             border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.12); 
-            display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; 
+            display: flex; flex-direction: column; overflow-x: hidden;
             box-shadow: 0 20px 70px rgba(3, 4, 9, 0.85); position: relative; z-index: 1;
         }
-
-        #game-container::-webkit-scrollbar { width: 4px; }
-        #game-container::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 2px; }
 
         #game-container::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
@@ -74,12 +72,11 @@
             z-index: 10;
         }
 
-        /* 品牌列純淨版：只保留最純粹的 LOGO */
+        /* 品牌列純淨版：優化置頂位置 */
         .nty-global-brand-header {
-            position: absolute;
-            top: 24px;
-            left: 0;
-            right: 0;
+            width: 100%;
+            padding-top: 24px;
+            padding-bottom: 8px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -98,17 +95,16 @@
             display: none; 
             flex: 1; 
             flex-direction: column; 
-            padding: 55px 26px 32px 26px; 
+            padding: 10px 24px 28px 24px; 
             justify-content: space-between; 
-            min-height: 100%; 
+            width: 100%;
         }
 
         .screen#screen-result.active {
             display: flex;
             height: auto;
-            min-height: 100%;
             justify-content: flex-start;
-            gap: 18px; 
+            gap: 16px; 
         }
 
         .screen.active { 
@@ -129,12 +125,12 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        .vi-meta-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: #818cf8; opacity: 0.8; }
+        .vi-meta-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: #818cf8; opacity: 0.8; margin-bottom: 12px; }
 
         .vi-image-stage-container {
             width: 100%;
             max-width: 380px;
-            margin: 10px auto 10px auto;
+            margin: 0 auto 12px auto;
             text-align: center;
             position: relative;
         }
@@ -163,10 +159,21 @@
             filter: drop-shadow(0px 12px 28px rgba(0,0,0,0.65));
         }
 
-        .vi-desc { font-size: 0.92rem; line-height: 1.65; color: #94a3b8; text-align: center; margin: 5px 5px 15px 5px; letter-spacing: 0.02em; }
-        .vi-result-text-body { font-size: 0.95rem; line-height: 1.7; color: #cbd5e1; text-align: left; padding: 0 4px; margin-bottom: 5px; }
+        /* 🚀 修正手機端文字換行語意與間距 */
+        .vi-desc { 
+            font-size: 0.92rem; 
+            line-height: 1.7; 
+            color: #94a3b8; 
+            text-align: center; 
+            margin: 12px auto 24px auto; 
+            letter-spacing: 0.03em; 
+            word-break: keep-all; 
+            overflow-wrap: break-word;
+            max-width: 95%;
+        }
+        .vi-result-text-body { font-size: 0.95rem; line-height: 1.7; color: #cbd5e1; text-align: left; padding: 0 4px; margin-bottom: 5px; word-break: break-all; }
         .vi-layout-card .vi-result-text-body { font-size: 0.88rem; line-height: 1.6; }
-        .vi-title-text-simple { font-size: 1.4rem; font-weight: bold; text-align: center; color: #ffffff; margin: 5px 0; letter-spacing: 1px; }
+        .vi-title-text-simple { font-size: 1.35rem; font-weight: bold; text-align: center; color: #ffffff; margin: 8px 0; letter-spacing: 1px; }
         
         .vi-options-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; }
         
@@ -196,9 +203,9 @@
             color: white;
             text-align: center; 
             font-weight: 800; 
-            font-size: 1.1rem; 
+            font-size: 1.05rem; 
             border-radius: 14px; 
-            padding: 16px;
+            padding: 15px;
             cursor: pointer;
             letter-spacing: 1px;
             box-shadow: 0 4px 25px rgba(15, 118, 110, 0.4);
@@ -206,6 +213,7 @@
             width: 100%;
             text-decoration: none;
             display: block;
+            margin-top: auto;
         }
         .btn-vi-gate:hover { 
             transform: translateY(-3px); 
@@ -281,10 +289,8 @@
             <img src="cover.png" alt="翻轉你的世界地圖" class="vi-stage-banner">
         </div>
 
-        <div class="vi-desc animate-delay-1" style="margin-top: 15px;">
-            置身資訊分雜的全球巨變時代，你是否具備橫跨世界<br>
-            的適應力與觀察力？跟著這場沉浸式的職涯特質探索，<br>
-            提煉出專屬你的全球移動潛能與核心生存戰略。
+        <div class="vi-desc animate-delay-1">
+            置身資訊分雜的全球巨變時代，你是否具備橫跨世界的適應力與觀察力？跟著這場沉浸式的職涯特質探索，提煉出專屬你的全球移動潛能與核心生存戰略。
         </div>
         <button class="btn-vi-gate" onclick="goNext('screen-q1')">探索全球移動特質 🌍</button>
     </div>
@@ -299,7 +305,7 @@
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">面對變局的第一反應</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:5px;">當你隻身前往一個全新異地，面對陌生的文化衝擊與環境限制時，你的第一直覺通常是？</p>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">當你隻身前往一個全新異地，面對陌生的文化衝擊與環境限制時，你的第一直覺通常是？</p>
             <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q2')">✨ <strong>勇於碰撞並在混亂中尋求突圍</strong><br><span style="font-size:0.75rem; color:#64748b;">「比起一味順應，我更想主動嘗試各種冒險與挑戰，挖掘屬於自己的生存美學。」</span></button>
             <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q2')">📊 <strong>理性觀察並釐清背後運作規則</strong><br><span style="font-size:0.75rem; color:#64748b;">「我會傾向先掌握市場招募標準與環境脈絡，做好務實的準備後再做關鍵決斷。」</span></button>
         </div>
@@ -315,7 +321,7 @@
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">跨界能力站穩腳步</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:5px;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
             <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底蘊與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
             <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q3')">🤝 <strong>靠敏銳靈活的跨文化理解與溝通資源力</strong><br><span style="font-size:0.75rem; color:#64748b;">「擅長資源整合與跨部門溝通，能夠靈活調適身心並適應各種高強度的變局。」</span></button>
         </div>
@@ -331,7 +337,7 @@
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">決策的核心依據</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:5px;">當你一個人面對瞬息萬變的國際招募實務或海外生活挑戰，在關鍵的決勝時刻，你通常傾向依靠什麼做判斷？</p>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">當你一個人面對瞬息萬變的國際招募實務或海外生活挑戰，在關鍵的決勝時刻，你通常傾向依靠什麼做判斷？</p>
             <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b;">「相信自己走過的路、吃過的苦都有意義。我會從過去靈魂碰撞的文化體驗中提煉直覺，做出無法被複製的獨特決策。」</span></button>
             <button class="btn-vi-option" onclick="processFinalResult('B')">🛡️ <strong>透過不同管道蒐集所需資訊</strong><br><span style="font-size:0.75rem; color:#64748b;">「比起單憑直覺，我更信任數據與情報。我會廣泛調研各國的求職框架、市場真實標準，用最務實的資訊控管每一次佈局。」</span></button>
         </div>
@@ -489,7 +495,7 @@
             case 'BBB': 
                 title = "【 宇宙觀察鳥 】";
                 imgSrc = "宇宙觀察鳥.png"; 
-                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前進方向。";
+                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實产业地圖，為自己剖析最務實的跨國接軌與前進方向。";
                 break;
         }
 
