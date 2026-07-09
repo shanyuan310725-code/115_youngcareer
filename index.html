@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C5EWY442DS"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -194,12 +195,11 @@
         }
         .btn-vi-option strong { color: var(--nty-amber); }
 
-        /* 統一三大功能按鈕的基底規格 */
+        /* 統一三大功能按鈕的基底規格，強制文字置中對齊 */
         .btn-vi-gate { 
             background: linear-gradient(90deg, #b45309 0%, #0f766e 100%); 
             border: none; 
             color: white;
-            text-align: center; 
             font-weight: 800; 
             font-size: 1.02rem; 
             border-radius: 14px; 
@@ -210,7 +210,9 @@
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             width: 100%;
             text-decoration: none;
-            display: block;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             margin-top: auto;
             line-height: 1.4;
         }
@@ -224,7 +226,6 @@
             background: var(--nty-ink-blue); 
             border: 1px solid var(--nty-border-ink); 
             color: #ffffff;
-            text-align: center;
             font-weight: 700;
             font-size: 1.02rem;
             border-radius: 14px;
@@ -245,7 +246,6 @@
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.15);
             color: #cbd5e1;
-            text-align: center;
             font-weight: 700;
             font-size: 1.02rem;
             border-radius: 14px;
@@ -254,6 +254,9 @@
             transition: all 0.3s;
             margin-top: 12px;
             width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             line-height: 1.4;
         }
         .btn-vi-retry:hover { background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
@@ -330,7 +333,7 @@
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">跨界能力站穩腳步</div>
             <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
-            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底蘊與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
+            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底淵與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
             <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q3')">🤝 <strong>靠敏銳靈活的跨文化理解與溝通資源力</strong><br><span style="font-size:0.75rem; color:#64748b;">「擅長資源整合與跨部門溝通，能夠靈活調適身心並適應各種高強度的變局。」</span></button>
         </div>
     </div>
@@ -456,7 +459,7 @@
             navigator.clipboard.writeText(`${shareText}\n${baseUrl}`).then(() => {
                 alert('完整特質文案與連結已成功複製到您的剪貼簿！快去貼上分享吧！✨');
             }).catch(() => {
-                alert('複製連結失敗，請直接複製瀏覽器網址列連結進行分享。');
+                alert('複製連結failed，請直接複製瀏覽器網址列連結進行分享。');
             });
         }
     }
@@ -511,7 +514,7 @@
             case 'BBB': 
                 title = "【 宇宙觀察鳥 】";
                 imgSrc = "宇宙觀察鳥.png"; 
-                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實产业地圖，為自己剖析最務實的跨國接軌與前進方向。";
+                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前進方向。";
                 break;
         }
 
