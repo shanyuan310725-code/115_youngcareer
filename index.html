@@ -277,6 +277,12 @@
             font-size: 0.88rem; 
             line-height: 1.65;
         }
+        .vi-layout-card a {
+            transition: opacity 0.25s ease;
+        }
+        .vi-layout-card a:hover {
+            opacity: 0.85;
+        }
         .vi-card-time { font-size: 1.4rem; font-weight: bold; color: #ffffff; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
         .vi-time-tag { background: var(--nty-purple); font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: bold; }
         .vi-dialogue-flow { margin-top: 10px; padding-left: 10px; border-left: 3px solid var(--nty-cyan); }
@@ -366,7 +372,7 @@
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">決策的核心依據</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">當你一個人面對瞬息萬變的國際招募實務或海外生活挑戰，在關鍵的決勝時刻，你通常傾向依靠什麼做判斷？</p>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">當你面臨人生重大的職涯轉折、必須做出關鍵決策時，你通常更信任什麼來指引你的下一步？</p>
             <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b;">「相信自己走過路的、吃過的苦都有意義。我會從過去靈魂碰撞的文化體驗中提煉直覺，做出無法被複製的獨特決策。」</span></button>
             <button class="btn-vi-option" onclick="processFinalResult('B')">🛡️ <strong>透過不同管道蒐集所需資訊</strong><br><span style="font-size:0.75rem; color:#64748b;">「比起單憑直覺，我更信任數據與情報。我會廣泛調研各國的求職框架、市場真實標準，用最務實的資訊控管每一次佈局。」</span></button>
         </div>
@@ -390,7 +396,10 @@
                     <!-- 🚀 講座卡片時間修正為 14:00 - 16:00 -->
                     <span style="font-size:0.85rem; font-weight:normal; color:#a5b4fc; margin-left: auto;">14:00 - 16:00</span>
                 </div>
-                <div id="dynamic-venue-display" style="font-size:0.82rem; color:#94a3b8; margin-bottom:6px;">📍 地點：新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)</div>
+                <div id="dynamic-venue-display" style="font-size:0.82rem; color:#94a3b8; margin-bottom:6px;">
+                    <!-- 🗺️ 初始化地圖連結 -->
+                    <a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A%E5%8D%80%E8%BE%B2%E6%9C%83%E5%A4%A7%E6%9C%83%E5%A0%82" target="_blank" style="color: #a5b4fc; text-decoration: underline;">📍 地點：新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)</a>
+                </div>
                 
                 <div class="vi-dialogue-flow">
                     <strong style="color:var(--nty-amber); font-size:0.92rem;">翻轉你的世界地圖！打造帶得走的全球移動力</strong><br>
@@ -420,6 +429,7 @@
 <script>
     const DYNAMIC_VENUE_NAME = "新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)"; 
     const OFFICIAL_SIGNUP_URL = "https://forms.gle/7UvizfQTV8dnPP529";
+    const MAP_QUERY_URL = "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A%E5%8D%80%E8%BE%B2%E6%9C%83%E5%A4%A7%E6%9C%83%E5%A0%82";
 
     let userPath = [];
     let currentRoleTitle = "";
@@ -533,7 +543,7 @@
             case 'BBB': 
                 title = "【 宇宙觀察鳥 】";
                 imgSrc = "宇宙觀察鳥.png"; 
-                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前進方向。";
+                desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被 any 單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前進方向。";
                 break;
         }
 
@@ -542,7 +552,8 @@
         document.getElementById('result-title').innerHTML = title;
         document.getElementById('result-desc').innerHTML = desc;
         
-        document.getElementById('dynamic-venue-display').innerText = `📍 地點：${DYNAMIC_VENUE_NAME}`;
+        // 🗺️ 使用 innerHTML 重新渲染，確保點擊地圖連結不被覆寫
+        document.getElementById('dynamic-venue-display').innerHTML = `<a href="${MAP_QUERY_URL}" target="_blank" style="color: #a5b4fc; text-decoration: underline;">📍 地點：${DYNAMIC_VENUE_NAME}</a>`;
         document.getElementById('dynamic-signup-link').href = OFFICIAL_SIGNUP_URL;
 
         if (typeof gtag === 'function') {
