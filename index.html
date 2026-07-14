@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C5EWY442DS"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -36,7 +35,7 @@
             justify-content: center; 
             align-items: center; 
             min-height: 100vh; 
-            padding: 12px;
+            padding: 24px 12px;
             position: relative;
             overflow-x: hidden;
         }
@@ -47,7 +46,7 @@
         }
         body::after {
             content: ''; position: absolute; bottom: 25%; right: 15%; width: 280px; height: 280px;
-            background: radial-gradient(circle, rgba(13, 148, 136, 0.06) 0%, transparent 70%); filter: blur(50px); z-index: 0;
+            background: radial-gradient(circle, rgba(13, 148, 136, 0.06) 0%, transparent 70%); filter: blur(40px); z-index: 0;
         }
 
         .bg-grid {
@@ -94,7 +93,7 @@
             display: none; 
             flex: 1; 
             flex-direction: column; 
-            padding: 10px 24px 28px 24px; 
+            padding: 16px 24px 28px 24px; 
             justify-content: space-between; 
             width: 100%;
             height: auto;
@@ -117,8 +116,8 @@
             100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1) blur(0); }
         }
 
-        .screen.active .animate-delay-1 { animation: viFadeIn 0.5s ease 0.15s forwards; opacity: 0; }
-        .screen.active .animate-delay-2 { animation: viFadeIn 0.5s ease 0.3s forwards; opacity: 0; }
+        .screen.active .animate-delay-1 { animation: viFadeIn 0.5s ease 0.1s forwards; opacity: 0; }
+        .screen.active .animate-delay-2 { animation: viFadeIn 0.5s ease 0.2s forwards; opacity: 0; }
 
         @keyframes viFadeIn {
             0% { opacity: 0; transform: translateY(6px); }
@@ -130,7 +129,7 @@
         .vi-image-stage-container {
             width: 100%;
             max-width: 380px;
-            margin: 0 auto 12px auto;
+            margin: 0 auto 14px auto;
             text-align: center;
             position: relative;
             height: auto;
@@ -164,24 +163,25 @@
             font-size: 0.92rem; 
             line-height: 1.7; 
             color: #94a3b8; 
-            text-align: center; 
+            text-align: justify; 
             margin: 12px auto 24px auto; 
-            letter-spacing: 0.03em; 
-            word-break: keep-all; 
+            letter-spacing: 0.05em; 
+            word-break: normal; 
             overflow-wrap: break-word;
             max-width: 95%;
         }
-        .vi-result-text-body { font-size: 0.95rem; line-height: 1.7; color: #cbd5e1; text-align: left; padding: 0 4px; margin-bottom: 5px; word-break: break-all; }
+
+        .vi-result-text-body { font-size: 0.95rem; line-height: 1.7; color: #cbd5e1; text-align: justify; padding: 0 4px; margin-bottom: 5px; word-break: normal; overflow-wrap: break-word; letter-spacing: 0.03em; }
         .vi-layout-card .vi-result-text-body { font-size: 0.88rem; line-height: 1.6; }
-        .vi-title-text-simple { font-size: 1.35rem; font-weight: bold; text-align: center; color: #ffffff; margin: 8px 0; letter-spacing: 1px; word-break: keep-all; }
+        .vi-title-text-simple { font-size: 1.35rem; font-weight: bold; text-align: center; color: #ffffff; margin: 8px 0; letter-spacing: 0.05em; word-break: normal; }
         
-        .vi-options-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; height: auto; }
+        .vi-options-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; height: auto; }
         
         .btn-vi-option { 
             background: rgba(255, 255, 255, 0.02); 
             border: 1px solid rgba(255, 255, 255, 0.15); 
             color: #e2e8f0; 
-            padding: 14px 16px; 
+            padding: 16px 20px; 
             border-radius: 14px; 
             font-size: 0.92rem; 
             cursor: pointer; 
@@ -189,8 +189,9 @@
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             width: 100%;
             height: auto;
-            word-break: keep-all;
+            word-break: normal;
             overflow-wrap: break-word;
+            line-height: 1.6;
         }
         .btn-vi-option:hover { 
             background: rgba(255, 255, 255, 0.05); 
@@ -201,7 +202,6 @@
         }
         .btn-vi-option strong { color: var(--nty-amber); }
 
-        /* 統一三大功能按鈕的基底規格，強制文字置中對齊 */
         .btn-vi-gate { 
             background: linear-gradient(90deg, #b45309 0%, #0f766e 100%); 
             border: none; 
@@ -267,47 +267,69 @@
         }
         .btn-vi-retry:hover { background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
 
+        .vi-disclaimer-text {
+            font-size: 0.72rem;
+            line-height: 1.6;
+            color: #64748b;
+            text-align: center;
+            letter-spacing: 0.02em;
+            margin-top: 14px;
+            padding: 10px 12px;
+            opacity: 0.85;
+        }
+
+        /* 🎬 看板樣式 */
         .vi-layout-card { 
             border: 1px solid rgba(255, 255, 255, 0.06); 
             padding: 20px; 
             border-radius: 16px; 
             background: rgba(14, 17, 26, 0.75); 
             width: 100%; 
-            text-align: left; 
-            font-size: 0.88rem; 
-            line-height: 1.65;
+            text-align: left;
+            margin-top: 5px;
         }
         .vi-layout-card a {
             transition: opacity 0.25s ease;
+            line-height: 1.5;
+            display: inline-block;
         }
         .vi-layout-card a:hover {
             opacity: 0.85;
         }
-        .vi-card-time { font-size: 1.4rem; font-weight: bold; color: #ffffff; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-        .vi-time-tag { background: var(--nty-purple); font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; font-weight: bold; }
-        .vi-dialogue-flow { margin-top: 10px; padding-left: 10px; border-left: 3px solid var(--nty-cyan); }
+        .vi-card-time { font-size: 1.6rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .vi-time-tag { background: var(--nty-purple); font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; font-weight: bold; }
         
-        .vi-disclaimer-text {
-            font-size: 0.78rem;
+        /* 雙欄自適應彈性排版容器樣式（物理防護破版） */
+        .vi-card-meta-line { 
+            font-size: 0.88rem; 
+            color: #cbd5e1; 
+            display: flex; 
+            align-items: flex-start; 
+            gap: 4px; 
+            margin-bottom: 8px; 
+            letter-spacing: 0.02em; 
             line-height: 1.5;
-            color: #64748b;
-            text-align: center;
-            margin-top: 18px;
-            padding: 0 10px;
-            word-break: keep-all;
-            letter-spacing: 0.02em;
         }
+        .vi-card-meta-label {
+            flex-shrink: 0 !important; 
+            white-space: nowrap !important; 
+            display: inline-block !important;
+        }
+        .vi-card-meta-content {
+            flex-grow: 1; 
+            word-break: break-all; 
+        }
+        .vi-dialogue-flow { margin-top: 14px; padding-left: 10px; border-left: 3px solid var(--nty-cyan); }
 
-        /* 📱 手機端適應性優化排版矩陣 */
+        /* 📱 行動裝置端與手機寬度微調 */
         @media (max-width: 480px) {
-            body { padding: 6px; }
+            body { padding: 12px 6px; }
             #game-container { border-radius: 20px; }
-            .screen { padding: 8px 16px 20px 16px; gap: 10px; }
-            .vi-title-text-simple { font-size: 1.18rem; margin: 4px 0; }
-            .vi-options-stack { gap: 10px; }
-            .btn-vi-option { padding: 12px 14px; font-size: 0.88rem; }
-            .btn-vi-option span { font-size: 0.72rem !important; }
-            .vi-desc { font-size: 0.88rem; margin: 8px auto 16px auto; }
+            .screen { padding: 14px 16px 20px 16px; gap: 12px; }
+            .vi-title-text-simple { font-size: 1.2rem; margin: 4px 0; }
+            .vi-options-stack { gap: 12px; }
+            .btn-vi-option { padding: 14px 16px; line-height: 1.5; }
+            .vi-desc { font-size: 0.88rem; margin: 8px auto 16px auto; text-align: justify; }
             .btn-vi-gate, .btn-vi-share-trigger, .btn-vi-retry { padding: 13px; font-size: 0.95rem; }
         }
     </style>
@@ -342,9 +364,9 @@
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">面對變局的第一反應</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">當你隻身前往一個全新異地，面對陌生的文化衝擊與環境限制時，你的第一直覺通常是？</p>
-            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q2')">✨ <strong>勇於碰撞並在混亂中尋求突圍</strong><br><span style="font-size:0.75rem; color:#64748b;">「比起一味順應，我更想主動嘗試各種冒險與挑戰，挖掘屬於自己的生存美學。」</span></button>
-            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q2')">📊 <strong>理性觀察並釐清背後運作規則</strong><br><span style="font-size:0.75rem; color:#64748b;">「我會傾向先掌握市場招募標準與環境脈絡，做好務實的準備後再做關鍵決斷。」</span></button>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6; letter-spacing: 0.03em;">當你隻身前往一個全新異地，面對陌生的文化衝擊與環境限制時，你的第一直覺通常是？</p>
+            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q2')">✨ <strong>勇於碰撞並在混亂中尋求突圍</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「比起一味順應，我更想主動嘗試各種冒險與挑戰，挖掘屬於自己的生存美學。」</span></button>
+            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q2')">📊 <strong>理性觀察並釐清背後運作規則</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「我會傾向先掌握市場招募標準與環境脈絡，做好務實的準備後再做關鍵決斷。」</span></button>
         </div>
     </div>
 
@@ -357,9 +379,9 @@
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">跨界能力站穩腳步</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
-            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底蘊與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
-            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q3')">🤝 <strong>靠敏銳靈活的跨文化理解與溝通資源力</strong><br><span style="font-size:0.75rem; color:#64748b;">「擅長資源整合與跨部門溝通，能夠靈活調適身心並適應各種高強度的變局。」</span></button>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6; letter-spacing: 0.03em;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
+            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底蘊與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
+            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q3')">🤝 <strong>靠敏銳靈活的跨文化理解與溝通資源力</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「擅長資源整合與跨部門溝通，能夠靈活調適身心並適應各種高強度的變局。」</span></button>
         </div>
     </div>
 
@@ -372,9 +394,9 @@
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">決策的核心依據</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:center; margin-bottom:12px; word-break: keep-all;">當你面臨人生重大的職涯轉折、必須做出關鍵決策時，你通常更信任什麼來指引你的下一步？</p>
-            <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b;">「相信自己走過的路、吃過的苦都有意義。我更信任靈魂碰撞後的文化直覺，做出最真實的選擇。」</span></button>
-            <button class="btn-vi-option" onclick="processFinalResult('B')">🛡️ <strong>透過不同管道蒐集所需資訊</strong><br><span style="font-size:0.75rem; color:#64748b;">「比起直覺，我更信任數據與情報。我會廣泛調研各國的市場真實標準，用最務實的資訊指引布局。」</span></button>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6; letter-spacing: 0.03em;">當你面臨人生重大的職涯轉折、必須做出關鍵決策時，你通常更信任什麼來指引你的下一步？</p>
+            <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「相信自己走過的路、吃過的苦都有意義。我更信任靈魂碰撞後的文化直覺，做出最真實的選擇。」</span></button>
+            <button class="btn-vi-option" onclick="processFinalResult('B')">🛡️ <strong>透過不同管道蒐集所需資訊</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「比起直覺，我更信任數據與情報。我會廣泛調研各國的市場真實標準，用最務實的資訊指引布局。」</span></button>
         </div>
     </div>
 
@@ -388,15 +410,21 @@
         </div>
 
         <div class="animate-delay-1" style="width: 100%; display: flex; flex-direction: column; gap: 15px;">
-            <p id="result-desc" class="vi-result-text-body"></p>
+            <div class="vi-result-text-body">
+                <p id="result-desc"></p>
+            </div>
             
             <div class="vi-layout-card">
                 <div class="vi-card-time">
                     09.05 <span class="vi-time-tag">六</span>
-                    <span style="font-size:0.85rem; font-weight:normal; color:#a5b4fc; margin-left: auto;">14:00 - 16:00</span>
+                    <span style="font-size:1.1rem; font-weight:normal; color:#ffffff; margin-left: 6px;">14:00 - 16:00</span>
                 </div>
-                <div id="dynamic-venue-display" style="font-size:0.82rem; color:#94a3b8; margin-bottom:6px;">
-                    <a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A%E5%8D%80%E8%BE%B2%E6%9C%83%E5%A4%A7%E6%9C%83%E5%A0%82" target="_blank" style="color: #a5b4fc; text-decoration: underline;">📍 地點：新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)</a>
+                
+                <div class="vi-card-meta-line">
+                    <span class="vi-card-meta-label">📌 地點：</span>
+                    <span id="dynamic-venue-display" class="vi-card-meta-content">
+                        <a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A%E5%8D%80%E8%BE%B2%E6%9C%83%E5%A4%A7%E6%9C%83%E5%A0%82" target="_blank" style="color: var(--nty-cyan); text-decoration: underline;">新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)</a>
+                    </span>
                 </div>
                 
                 <div class="vi-dialogue-flow">
@@ -425,6 +453,7 @@
 </div>
 
 <script>
+    /* 🛠️ Facts 終極重構：全變數導回 9/5 新莊區農會大會堂事實，完全斬斷影視專案殘留 */
     const DYNAMIC_VENUE_NAME = "新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)"; 
     const OFFICIAL_SIGNUP_URL = "https://forms.gle/7UvizfQTV8dnPP529";
     const MAP_QUERY_URL = "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A%E5%8D%80%E8%BE%B2%E6%9C%83%E5%A4%A7%E6%9C%83%E5%A0%82";
@@ -439,10 +468,12 @@
         });
         
         const targetScreen = document.getElementById(screenId);
-        targetScreen.classList.add('active');
-        targetScreen.style.display = 'flex';
         
-        document.getElementById('game-container').scrollTop = 0; 
+        requestAnimationFrame(() => {
+            targetScreen.classList.add('active');
+            targetScreen.style.display = 'flex';
+            document.getElementById('game-container').scrollTop = 0; 
+        });
     }
 
     function recordAnswer(choice, nextScreenId) {
@@ -475,7 +506,7 @@
 
         const baseUrl = window.location.href.split('?')[0];
         const shareTitle = "翻轉你的世界地圖 - 測驗結果";
-        const shareText = `我在「翻轉你的世界地圖」解鎖了超可愛移動特質：${currentRoleTitle}！快來開箱你的全球職人魂，115/9/5 一起卡位解鎖 14:00-16:00 謝哲青與蘇盈如的名人對談！\n講座地點：${DYNAMIC_VENUE_NAME}\n探索連結：`;
+        const shareText = `我在「翻轉你的世界地圖」解鎖了移動特質：${currentRoleTitle}！快來開箱你的全球職人魂，115/9/5 一起免費卡位名人對談，跟著大師與專家解鎖海外職涯！\n講座地點：${DYNAMIC_VENUE_NAME}\n探索連結：`;
 
         if (navigator.share) {
             navigator.share({ title: shareTitle, text: shareText, url: baseUrl })
@@ -497,7 +528,6 @@
         let title = "";
         let desc = "";
         let imgSrc = "";
-        const cardImg = document.getElementById('vi-character-card');
 
         switch(finalPathKey) {
             case 'AAA':
@@ -509,18 +539,19 @@
             case 'AAB':
                 title = "【 策略小鴞 】";
                 imgSrc = "策略小鴞.png"; 
-                desc = "你天生擁有極其冷靜的市場雷達與敏銳度，看事情習慣穿透表象、直擊核心。面對跨國變局時，高度理性的你，總能像『策略小鴞』一樣，不急著行動，而是先理解、規劃與預測，絕不輕易忽略情感與直覺。9/5 講座將由獵頭專家親自為你剖析全球企業的真實選才標準，指引你如何將異地經歷進行完美的能力轉譯，精準控管跨國職涯佈局。";
+                desc = "你天生擁有極切冷靜的市場雷達與敏銳度，看事情習慣穿透表象、直擊核心。面對跨國變局時，高度理性的你，總能像『策略小鴞』一樣，不急著行動，而是先理解、規劃與預測，絕不輕易忽略情感與直覺。9/5 講座將由獵頭專家親自為你剖析全球企業的真實選才標準，指引你如何將異地經歷進行完美的能力轉譯，精準控管跨國職涯佈局。";
                 break;
                 
             case 'ABA':
                 title = "【 築路小狐 】";
                 imgSrc = "築路小狐.png";
-                desc = "幕後低調、沉穩，擁有極其扎實且深厚的人文底蘊，堅信知識與眼界累積的力量。你就像『築路小狐』，務實行動、不只想像未來，更重視當下能做的具體細節，一步步搭建穩固的道路。9/5 來到現場近距離傾聽金鐘大師博覽群書、行走五大洲的移動歷程，你將開箱如何把看似無用的文化體驗，提煉為跨國發展時使用最堅固的個人硬實力。";
+                /* ⚡️ 終極自檢修正：徹底掃除「金鐘大師」字眼 */
+                desc = "幕後低調、沉穩，擁有極其扎實且深厚的人文底蘊，堅信知識與眼界累積的力量。你就像『築路小狐』，務實行動、不只想像未來，更重視當下能做的具體細節，一步步搭建穩固的道路。9/5 來到現場近距離傾聽前輩博覽群書、行走五大洲的移動歷程，你將開箱如何把看似無用的文化體驗，提煉為跨國發展時使用最堅固的個人硬實力。";
                 break;
                 
             case 'ABB':
                 title = "【 轉譯小龍 】";
-                imgSrc = "轉譯小龍.png"; 
+                imgSrc = "轉译小龍.png"; 
                 desc = "你擁有天生的數位敘事力與敏銳的觀察眼界，能將複雜的資訊轉化為清晰易懂的內容。你就像『轉譯小龍』，擅長彈性整合，即使在資訊量處在超載時也能保持能量與創造力。9/5 來到名人對談講座，跟著前輩們一起探討如何憑藉國際視野與跨界整合，在瀚海的國際職涯地圖中精準定位。";
                 break;
                 
@@ -540,17 +571,17 @@
             case 'BBB': 
                 title = "【 宇宙觀察鳥 】";
                 imgSrc = "宇宙觀察鳥.png"; 
-                // ⚡️ 修正完畢：已將「any」移除並替換為「任何」
                 desc = "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前進方向。";
                 break;
         }
 
         currentRoleTitle = title; 
-        cardImg.src = imgSrc;
+        document.getElementById('vi-character-card').src = imgSrc;
         document.getElementById('result-title').innerHTML = title;
         document.getElementById('result-desc').innerHTML = desc;
         
-        document.getElementById('dynamic-venue-display').innerHTML = `<a href="${MAP_QUERY_URL}" target="_blank" style="color: #a5b4fc; text-decoration: underline;">📍 地點：${DYNAMIC_VENUE_NAME}</a>`;
+        /* 🗺️ 修正置換：此處動態渲染絕對不再塞入「📌 地點：」標籤，徹底斬斷圖示與文字重複的 Bug！ */
+        document.getElementById('dynamic-venue-display').innerHTML = `<a href="${MAP_QUERY_URL}" target="_blank" style="color: var(--nty-cyan); text-decoration: underline;">${DYNAMIC_VENUE_NAME}</a>`;
         document.getElementById('dynamic-signup-link').href = OFFICIAL_SIGNUP_URL;
 
         if (typeof gtag === 'function') {
