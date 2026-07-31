@@ -12,17 +12,14 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<<<<<<< HEAD
     <title>翻轉你的世界地圖 - 全球移動潛能探索</title>
-=======
-    <title>出發之前，回來之後 - 把旅外經歷，轉化成職涯優勢</title>
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
 
     <!-- 引入 html2canvas 程式庫以實現動態 Story 截圖生成 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         :root {
+            /* 莫蘭迪知性文青色彩矩陣 */
             --nty-bg-deep: #0e111a;          
             --nty-purple: #6d28d9;           
             --nty-cyan: #0d9488;              
@@ -45,6 +42,15 @@
             padding: 24px 12px;
             position: relative;
             overflow-x: hidden;
+        }
+
+        body::before {
+            content: ''; position: absolute; top: 25%; left: 15%; width: 280px; height: 280px;
+            background: radial-gradient(circle, rgba(217, 119, 6, 0.06) 0%, transparent 70%); filter: blur(50px); z-index: 0;
+        }
+        body::after {
+            content: ''; position: absolute; bottom: 25%; right: 15%; width: 280px; height: 280px;
+            background: radial-gradient(circle, rgba(13, 148, 136, 0.06) 0%, transparent 70%); filter: blur(40px); z-index: 0;
         }
 
         .bg-grid {
@@ -70,65 +76,232 @@
         }
 
         .nty-global-brand-header {
-            width: 100%; padding-top: 24px; padding-bottom: 8px;
-            display: flex; justify-content: center; align-items: center; opacity: 0.75; z-index: 5; pointer-events: none;
+            width: 100%;
+            padding-top: 24px;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.75; 
+            z-index: 5;
+            pointer-events: none;
         }
-        .nty-brand-logo { height: 20px; width: auto; object-fit: contain; filter: brightness(1.05); }
+        .nty-brand-logo {
+            height: 20px; 
+            width: auto;
+            object-fit: contain;
+            filter: brightness(1.05);
+        }
 
-        .screen { display: none; flex: 1; flex-direction: column; padding: 16px 24px 28px 24px; justify-content: space-between; width: 100%; height: auto; }
-        .screen#screen-result.active { display: flex; height: auto; justify-content: flex-start; gap: 16px; }
-        .screen.active { display: flex; animation: viPortalJump 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .screen { 
+            display: none; 
+            flex: 1; 
+            flex-direction: column; 
+            padding: 16px 24px 28px 24px; 
+            justify-content: space-between; 
+            width: 100%;
+            height: auto;
+        }
+
+        .screen#screen-result.active {
+            display: flex;
+            height: auto;
+            justify-content: flex-start;
+            gap: 16px; 
+        }
+
+        .screen.active { 
+            display: flex; 
+            animation: viPortalJump 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
 
         @keyframes viPortalJump {
             0% { opacity: 0; transform: scale(0.97) translateY(8px); filter: brightness(0.7) blur(5px); }
             100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1) blur(0); }
         }
 
+        .screen.active .animate-delay-1 { animation: viFadeIn 0.5s ease 0.1s forwards; opacity: 0; }
+        .screen.active .animate-delay-2 { animation: viFadeIn 0.5s ease 0.2s forwards; opacity: 0; }
+
+        @keyframes viFadeIn {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
         .vi-meta-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: #818cf8; opacity: 0.8; margin-bottom: 12px; }
-        .vi-image-stage-container { width: 100%; max-width: 380px; margin: 0 auto 14px auto; text-align: center; position: relative; height: auto; }
-        .vi-stage-banner { width: 100%; height: auto; object-fit: contain; border-radius: 14px; filter: drop-shadow(0px 8px 20px rgba(0,0,0,0.6)); }
 
-        .result-card-viewport { width: 100%; max-width: 340px; margin: 5px auto; text-align: center; }
-        .vi-character-card-img { width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 18px; filter: drop-shadow(0px 12px 28px rgba(0,0,0,0.65)); }
+        .vi-image-stage-container {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto 14px auto;
+            text-align: center;
+            position: relative;
+            height: auto;
+        }
 
-        .vi-desc { font-size: 0.92rem; line-height: 1.7; color: #94a3b8; text-align: justify; margin: 12px auto 24px auto; letter-spacing: 0.05em; word-break: normal; overflow-wrap: break-word; max-width: 95%; }
+        .vi-stage-banner {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 14px;
+            filter: drop-shadow(0px 8px 20px rgba(0,0,0,0.6));
+        }
+
+        .result-card-viewport {
+            width: 100%;
+            max-width: 340px; 
+            margin: 5px auto;
+            text-align: center;
+        }
+
+        .vi-character-card-img {
+            width: 100%;
+            height: auto;
+            max-height: 460px; 
+            object-fit: contain;
+            border-radius: 18px;
+            filter: drop-shadow(0px 12px 28px rgba(0,0,0,0.65));
+        }
+
+        .vi-desc { 
+            font-size: 0.92rem; 
+            line-height: 1.7; 
+            color: #94a3b8; 
+            text-align: justify; 
+            margin: 12px auto 24px auto; 
+            letter-spacing: 0.05em; 
+            word-break: normal; 
+            overflow-wrap: break-word;
+            max-width: 95%;
+        }
+
         .vi-result-text-body { font-size: 0.95rem; line-height: 1.7; color: #cbd5e1; text-align: justify; padding: 0 4px; margin-bottom: 5px; word-break: normal; overflow-wrap: break-word; letter-spacing: 0.03em; }
+        .vi-layout-card .vi-result-text-body { font-size: 0.88rem; line-height: 1.6; }
         .vi-title-text-simple { font-size: 1.35rem; font-weight: bold; text-align: center; color: #ffffff; margin: 8px 0; letter-spacing: 0.05em; word-break: normal; }
         
         .vi-options-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; height: auto; }
         
         .btn-vi-option { 
-            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.15); color: #e2e8f0; padding: 16px 20px; 
-            border-radius: 14px; font-size: 0.92rem; cursor: pointer; text-align: left; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); width: 100%; line-height: 1.6;
+            background: rgba(255, 255, 255, 0.02); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            color: #e2e8f0; 
+            padding: 16px 20px; 
+            border-radius: 14px; 
+            font-size: 0.92rem; 
+            cursor: pointer; 
+            text-align: left; 
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            height: auto;
+            word-break: normal;
+            overflow-wrap: break-word;
+            line-height: 1.6;
         }
-        .btn-vi-option:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--nty-cyan); transform: translateX(4px); color: #fff; box-shadow: 0 4px 20px rgba(13, 148, 136, 0.15); }
+        .btn-vi-option:hover { 
+            background: rgba(255, 255, 255, 0.05); 
+            border-color: var(--nty-cyan); 
+            transform: translateX(4px); 
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(13, 148, 136, 0.15);
+        }
         .btn-vi-option strong { color: var(--nty-amber); }
 
         .btn-vi-gate { 
-            background: linear-gradient(90deg, #b45309 0%, #0f766e 100%); border: none; color: white; font-weight: 800; font-size: 1.02rem; 
-            border-radius: 14px; padding: 15px; cursor: pointer; letter-spacing: 1px; box-shadow: 0 4px 25px rgba(15, 118, 110, 0.4); 
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); width: 100%; text-decoration: none; display: flex; justify-content: center; align-items: center; margin-top: auto; line-height: 1.4;
+            background: linear-gradient(90deg, #b45309 0%, #0f766e 100%); 
+            border: none; 
+            color: white;
+            font-weight: 800; 
+            font-size: 1.02rem; 
+            border-radius: 14px; 
+            padding: 15px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 25px rgba(15, 118, 110, 0.4);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: auto;
+            line-height: 1.4;
         }
-        .btn-vi-gate:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(180, 83, 9, 0.5), 0 0 15px var(--nty-cyan); filter: brightness(1.1); }
+        .btn-vi-gate:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 12px 35px rgba(180, 83, 9, 0.5), 0 0 15px var(--nty-cyan);
+            filter: brightness(1.1);
+        }
 
         .btn-vi-share-trigger {
-            background: var(--nty-ink-blue); border: 1px solid var(--nty-border-ink); color: #ffffff; font-weight: 700; font-size: 1.02rem; 
-            border-radius: 14px; padding: 15px; cursor: pointer; letter-spacing: 1px; transition: all 0.25s ease; margin-top: 12px; width: 100%; display: flex; justify-content: center; align-items: center; line-height: 1.4;
+            background: var(--nty-ink-blue); 
+            border: 1px solid var(--nty-border-ink); 
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.02rem;
+            border-radius: 14px;
+            padding: 15px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.25s ease;
+            margin-top: 12px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.4;
         }
         .btn-vi-share-trigger:hover { filter: brightness(1.1); }
 
         .btn-vi-retry {
-            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.15); color: #cbd5e1; font-weight: 700; font-size: 1.02rem; 
-            border-radius: 14px; padding: 15px; cursor: pointer; transition: all 0.3s; margin-top: 12px; width: 100%; display: flex; justify-content: center; align-items: center; line-height: 1.4;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #cbd5e1;
+            font-weight: 700;
+            font-size: 1.02rem;
+            border-radius: 14px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 12px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.4;
         }
         .btn-vi-retry:hover { background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
 
-        .vi-disclaimer-text { font-size: 0.72rem; line-height: 1.6; color: #64748b; text-align: center; letter-spacing: 0.02em; margin-top: 14px; padding: 10px 12px; opacity: 0.85; }
+        .vi-disclaimer-text {
+            font-size: 0.72rem;
+            line-height: 1.6;
+            color: #64748b;
+            text-align: center;
+            letter-spacing: 0.02em;
+            margin-top: 14px;
+            padding: 10px 12px;
+            opacity: 0.85;
+        }
 
-        .vi-layout-card { border: 1px solid rgba(255, 255, 255, 0.06); padding: 20px; border-radius: 16px; background: rgba(14, 17, 26, 0.75); width: 100%; text-align: left; margin-top: 5px; }
+        /* 🎬 看板樣式 */
+        .vi-layout-card { 
+            border: 1px solid rgba(255, 255, 255, 0.06); 
+            padding: 20px; 
+            border-radius: 16px; 
+            background: rgba(14, 17, 26, 0.75); 
+            width: 100%; 
+            text-align: left;
+            margin-top: 5px;
+        }
+        .vi-layout-card a {
+            transition: opacity 0.25s ease;
+            line-height: 1.5;
+            display: inline-block;
+        }
+        .vi-layout-card a:hover {
+            opacity: 0.85;
+        }
         .vi-card-time { font-size: 1.6rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
         .vi-time-tag { background: var(--nty-purple); font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; font-weight: bold; }
-<<<<<<< HEAD
         
         .vi-card-meta-line { 
             font-size: 0.88rem; 
@@ -232,66 +405,7 @@
             .btn-vi-option { padding: 14px 16px; line-height: 1.5; }
             .vi-desc { font-size: 0.88rem; margin: 8px auto 16px auto; text-align: justify; }
             .btn-vi-gate, .btn-vi-share-trigger, .btn-vi-retry { padding: 13px; font-size: 0.95rem; }
-=======
-        .vi-card-meta-line { font-size: 0.88rem; color: #cbd5e1; display: flex; align-items: flex-start; gap: 4px; margin-bottom: 8px; line-height: 1.5; }
-        .vi-card-meta-label { flex-shrink: 0 !important; white-space: nowrap !important; display: inline-block !important; }
-        .vi-card-meta-content { flex-grow: 1; word-break: break-all; }
-        .vi-dialogue-flow { margin-top: 14px; padding-left: 10px; border-left: 3px solid var(--nty-cyan); }
-
-        /* 📱 1080x1920 Story 專屬動態樣版畫布（比照樣板.jpg 完整重構） */
-        #story-canvas-template {
-            position: absolute; left: -9999px; top: -9999px;
-            width: 1080px; height: 1920px;
-            background: #111422; color: #2d261e;
-            padding: 50px; display: flex; flex-direction: column; justify-content: space-between;
-            box-sizing: border-box; font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
         }
-
-        .s-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 20px; }
-        .s-header img { height: 50px; }
-        .s-header .s-tag { font-size: 30px; font-weight: bold; color: #38bdf8; }
-
-        /* 羊皮紙核心卡片 */
-        .s-card {
-            background: #e8ded1; border-radius: 36px; padding: 40px; border: 8px solid #6b5270;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; flex-direction: column; gap: 30px;
-            background-image: radial-gradient(#d6c7b8 1px, transparent 0); background-size: 20px 24px;
-        }
-
-        .s-hero-grid { display: grid; grid-template-columns: 420px 1fr; gap: 30px; align-items: center; }
-        .s-hero-img { width: 100%; height: 420px; object-fit: contain; border-radius: 24px; }
-        .s-hero-info { text-align: right; }
-        .s-role-badge { background: #6b4d82; color: #fff; display: inline-block; padding: 8px 24px; border-radius: 20px; font-size: 24px; font-weight: bold; }
-        .s-role-name { font-size: 56px; font-weight: 900; color: #1f1914; margin: 15px 0; }
-        .s-role-slogan { font-size: 28px; font-weight: bold; color: #4a3b32; line-height: 1.4; }
-        .s-role-desc { font-size: 22px; color: #3b322c; text-align: justify; margin-top: 20px; line-height: 1.6; }
-
-        .s-section-title { text-align: center; font-size: 26px; font-weight: bold; color: #fff; background: #6b4d82; padding: 6px 30px; border-radius: 20px; margin: 0 auto; display: table; }
-
-        /* 四大特質 */
-        .s-traits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
-        .s-trait-item { background: rgba(255,255,255,0.5); padding: 15px 10px; border-radius: 18px; }
-        .s-trait-icon { font-size: 40px; margin-bottom: 8px; }
-        .s-trait-name { font-size: 22px; font-weight: bold; color: #1f1914; margin-bottom: 6px; }
-        .s-trait-sub { font-size: 16px; color: #5c4e43; line-height: 1.4; }
-
-        /* 三欄分析 */
-        .s-analysis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        .s-analysis-col { background: rgba(255,255,255,0.6); border-radius: 20px; padding: 20px 16px; font-size: 18px; line-height: 1.6; }
-        .s-col-header { text-align: center; font-weight: bold; padding: 6px; border-radius: 12px; color: #fff; margin-bottom: 12px; font-size: 20px; }
-        .s-col-1 .s-col-header { background: #3b5998; }
-        .s-col-2 .s-col-header { background: #4a3b82; }
-        .s-col-3 .s-col-header { background: #2e7d32; }
-        .s-analysis-col ul { padding-left: 20px; color: #2d261e; }
-
-        .s-quote { text-align: center; font-size: 24px; font-weight: bold; color: #3b322c; border-top: 2px dashed #a89a8b; padding-top: 20px; }
-
-        /* 底欄綠色 Banner */
-        .s-footer-banner { background: #134e4a; border-radius: 28px; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
-        .s-footer-title { font-size: 32px; font-weight: bold; }
-        .s-footer-sub { font-size: 22px; color: #99f6e4; margin-top: 8px; }
-        .s-footer-cta { background: #fff; color: #134e4a; font-size: 28px; font-weight: 900; padding: 16px 36px; border-radius: 16px; }
     </style>
 </head>
 <body>
@@ -317,37 +431,46 @@
 
     <div id="screen-q1" class="screen">
         <div class="vi-meta-header"><span>全球移動宇宙｜階段探索</span></div>
-        <div class="vi-image-stage-container"><img src="q1.png" alt="面對未知環境的心態" class="vi-stage-banner"></div>
+        
+        <div class="vi-image-stage-container">
+            <img src="q1.png" alt="面對未知環境的心態" class="vi-stage-banner">
+        </div>
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">面對變局的第一反應</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6;">當你隻身前往一個全新異地，面對陌生的文化衝擊與環境限制時，你的第一直覺通常是？</p>
-            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q2')">✨ <strong>勇於碰撞並在混亂中尋求突圍</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px;">「比起一味順應，我更想主動嘗試各種冒險與挑戰，挖掘屬於自己的生存美學。」</span></button>
-            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q2')">📊 <strong>理性觀察並釐清背後運作規則</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px;">「我會傾向先掌握市場招募標準與環境脈絡，做好務實的準備後再做關鍵決斷。」</span></button>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6; letter-spacing: 0.03em;">當你隻身前往一個全新異地，面對陌生的文化衝擊與環境限制時，你的第一直覺通常是？</p>
+            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q2')">✨ <strong>勇於碰撞並在混亂中尋求突圍</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「比起一味順應，我更想主動嘗試各種冒險與挑戰，挖掘屬於自己的生存美學。」</span></button>
+            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q2')">📊 <strong>理性觀察並釐清背後運作規則</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「我會傾向先掌握市場招募標準與環境脈絡，做好務實的準備後再做關鍵決斷。」</span></button>
         </div>
     </div>
 
     <div id="screen-q2" class="screen">
         <div class="vi-meta-header"><span>全球移動宇宙｜階段探索</span></div>
-        <div class="vi-image-stage-container"><img src="q2.png" alt="關於能力淬鍊" class="vi-stage-banner"></div>
+        
+        <div class="vi-image-stage-container">
+            <img src="q2.png" alt="關於能力淬鍊" class="vi-stage-banner">
+        </div>
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">跨界能力站穩腳步</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
-            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底蘊與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
-            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q3')">🤝 <strong>靠敏銳靈活的跨文化理解與溝通資源力</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px;">「擅長資源整合與跨部門溝通，能夠靈活調適身心並適應各種高強度的變局。」</span></button>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6; letter-spacing: 0.03em;">如果未來有機會開拓國際視野或跨界發展，你比較希望自己是靠什麼方式在行業裡站穩腳步？</p>
+            <button class="btn-vi-option" onclick="recordAnswer('A', 'screen-q3')">🛠️ <strong>靠長期累積、扎實深厚的人文底蘊與硬實力</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「博覽群書、精進專業技術，相信主動追求知識與眼界，走到哪裡都能發展。」</span></button>
+            <button class="btn-vi-option" onclick="recordAnswer('B', 'screen-q3')">🤝 <strong>靠敏銳靈活的跨文化理解與溝通資源力</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「擅長資源整合與跨部門溝通，能夠靈活調適身心並適應各種高強度的變局。」</span></button>
         </div>
     </div>
 
     <div id="screen-q3" class="screen">
         <div class="vi-meta-header"><span>全球移動宇宙｜階段探索</span></div>
-        <div class="vi-image-stage-container"><img src="q3.png" alt="生命經歷的資產轉譯" class="vi-stage-banner"></div>
+        
+        <div class="vi-image-stage-container">
+            <img src="q3.png" alt="生命經歷的資產轉譯" class="vi-stage-banner">
+        </div>
 
         <div class="vi-options-stack animate-delay-1">
             <div class="vi-title-text-simple">決策的核心依據</div>
-            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6;">當你面臨人生重大的職涯轉折、必須做出關鍵決策時，你通常更信任什麼來指引你的下一步？</p>
-            <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px;">「相信自己走過的路、吃過的苦都有意義。我更信任靈魂碰撞後的文化直覺，做出最真實的選擇。」</span></button>
-            <button class="btn-vi-option" onclick="processFinalResult('B')">🛡️ <strong>透過不同管道蒐集所需資訊</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px;">「比起直覺，我更信任數據與情報。我會廣泛調研各國的市場真實標準，用最務實的資訊指引布局。」</span></button>
+            <p style="font-size:0.92rem; color:#cbd5e1; text-align:justify; margin-bottom:12px; line-height: 1.6; letter-spacing: 0.03em;">當你面臨人生重大的職涯轉折、必須做出關鍵決策時，你通常更信任什麼來指引你的下一步？</p>
+            <button class="btn-vi-option" onclick="processFinalResult('A')">🎯 <strong>運用自身的生命經驗</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「相信自己走過的路、吃過的苦都有意義。我更信任靈魂碰撞後的文化直覺，做出最真實的選擇。」</span></button>
+            <button class="btn-vi-option" onclick="processFinalResult('B')">🛡️ <strong>透過不同管道蒐集所需資訊</strong><br><span style="font-size:0.75rem; color:#64748b; display:block; margin-top:4px; line-height:1.5;">「比起直覺，我更信任數據與情報。我會廣泛調研各國的市場真實標準，用最務實的資訊指引布局。」</span></button>
         </div>
     </div>
 
@@ -379,14 +502,11 @@
                 </div>
                 
                 <div class="vi-dialogue-flow">
-<<<<<<< HEAD
                     <!-- ⚡️ 精準修正：移除看板標題內「論壇」字眼 -->
-=======
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
                     <strong style="color:var(--nty-amber); font-size:0.92rem;">出發之前，回來之後：把旅外經歷，轉化成職涯優勢</strong><br>
                     <div style="font-size:0.78rem; color:#cbd5e1; margin-top:6px; line-height:1.5;">
                         <strong>對談講者：</strong>謝哲青 × 蘇盈如 Sandy<br>
-                        <strong>講座主持：</strong>Shine 纪冠宇
+                        <strong>講座主持：</strong>Shine 紀冠宇
                     </div>
                 </div>
             </div>
@@ -395,11 +515,7 @@
         <div class="action-group animate-delay-2" style="display:flex; flex-direction:column; width:100%; margin-top: 5px;">
             <a id="dynamic-signup-link" href="#" target="_blank" class="btn-vi-gate" onclick="trackSignupClick()">探索完成，免費報名卡位 🎫</a>
             <button id="btn-share" class="btn-vi-share-trigger" onclick="handleShareAction()">
-<<<<<<< HEAD
-                <span>分享我的移動特質 📸</span>
-=======
                 <span>分享我的移動特質 Story 📸</span>
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
             </button>
             <button class="btn-vi-retry" onclick="resetGame()">🌀 重返十字路口再測一次</button>
             
@@ -411,7 +527,6 @@
     </div>
 </div>
 
-<<<<<<< HEAD
 <!-- 📱 1080x1920 Story 專屬渲染畫布範本 -->
 <div id="story-canvas-template">
     <div class="story-header">
@@ -431,40 +546,6 @@
             <div class="sub">新莊區農會大會堂｜謝哲青 × 蘇盈如 Sandy</div>
         </div>
         <div class="cta">免費報名 🎫</div>
-=======
-<!-- 📱 1080x1920 Story 專屬動態樣版畫布（比照樣板.jpg 完整重構） -->
-<div id="story-canvas-template">
-    <div class="s-header">
-        <img src="新譽管理LOGO-1-260x44.png" alt="新譽管理">
-        <span class="s-tag">翻轉你的世界地圖</span>
-    </div>
-
-    <div class="s-card">
-        <div class="s-hero-grid">
-            <img id="s-img" class="s-hero-img" src="" alt="角色圖">
-            <div class="s-hero-info">
-                <div class="s-role-badge">你的代表角色</div>
-                <div id="s-name" class="s-role-name">宇宙觀察鳥</div>
-                <div id="s-slogan" class="s-role-slogan">抬頭看見宇宙，<br>也看見更多可能。</div>
-                <div id="s-desc" class="s-role-desc">你是天生的觀察者，擅長從宏觀角度看待事物，對未知充滿好奇與想像。你喜歡探索趨勢與本質，用洞察力發現隱藏的連結。</div>
-            </div>
-        </div>
-
-        <div class="s-section-title">的人格特質</div>
-        <div id="s-traits" class="s-traits-grid"></div>
-
-        <div id="s-analysis" class="s-analysis-grid"></div>
-
-        <div id="s-quote" class="s-quote">“ 宇宙很大，行動很小，但每一步，都是探索的意義。 ”</div>
-    </div>
-
-    <div class="s-footer-banner">
-        <div>
-            <div class="s-footer-title">出發之前，回來之後：把旅外經歷，轉化成職涯優勢</div>
-            <div class="s-footer-sub">新莊區農會大會堂｜謝哲青 × 蘇盈如 Sandy</div>
-        </div>
-        <div class="s-footer-cta">免費報名 🎫</div>
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
     </div>
 </div>
 
@@ -475,30 +556,44 @@
 
     let userPath = [];
     let currentRoleTitle = "";
-<<<<<<< HEAD
     let currentRawDesc = "";
     let currentImgSrc = "";
-=======
-    let currentRoleData = {};
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
 
     function goNext(screenId) {
-        document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+        document.querySelectorAll('.screen').forEach(s => {
+            s.classList.remove('active');
+            s.style.display = 'none';
+        });
+        
         const targetScreen = document.getElementById(screenId);
+        
         requestAnimationFrame(() => {
-            targetScreen.classList.add('active'); targetScreen.style.display = 'flex';
+            targetScreen.classList.add('active');
+            targetScreen.style.display = 'flex';
             document.getElementById('game-container').scrollTop = 0; 
         });
     }
 
-    function recordAnswer(choice, nextScreenId) { userPath.push(choice); goNext(nextScreenId); }
-    function resetGame() { userPath = []; currentRoleTitle = ""; goNext('screen-start'); }
-
-    function trackSignupClick() {
-        if (typeof gtag === 'function') gtag('event', 'click_signup', { 'event_category': 'Engagement', 'event_label': '免費報名卡位' });
+    function recordAnswer(choice, nextScreenId) {
+        userPath.push(choice);
+        goNext(nextScreenId);
     }
 
-<<<<<<< HEAD
+    function resetGame() {
+        userPath = [];
+        currentRoleTitle = "";
+        goNext('screen-start');
+    }
+
+    function trackSignupClick() {
+        if (typeof gtag === 'function') {
+            gtag('event', 'click_signup', {
+                'event_category': 'Engagement',
+                'event_label': '免費報名卡位'
+            });
+        }
+    }
+
     /* 📸 動態繪製 1080x1920 Story 圖檔並發送分享或備援下載 */
     async function handleShareAction() {
         if (typeof gtag === 'function') {
@@ -507,11 +602,6 @@
                 'event_label': currentRoleTitle || '分享行動'
             });
         }
-=======
-    /* 📸 動態繪製與樣板一模一樣的 1080x1920 Story 圖檔 */
-    async function handleShareAction() {
-        if (typeof gtag === 'function') gtag('event', 'click_share', { 'event_category': 'Engagement', 'event_label': currentRoleTitle || '分享行動' });
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
 
         const shareBtn = document.getElementById('btn-share');
         const originalText = shareBtn.innerHTML;
@@ -519,7 +609,6 @@
         shareBtn.disabled = true;
 
         try {
-<<<<<<< HEAD
             document.getElementById('story-role-title').innerText = currentRoleTitle;
             document.getElementById('story-card-img').src = currentImgSrc;
             document.getElementById('story-desc').innerHTML = currentRawDesc;
@@ -541,64 +630,24 @@
                     shareBtn.disabled = false;
                     return;
                 }
-=======
-            // 填入 Story 畫布資料
-            document.getElementById('s-img').src = currentRoleData.imgSrc;
-            document.getElementById('s-name').innerText = currentRoleData.name;
-            document.getElementById('s-slogan').innerHTML = currentRoleData.slogan;
-            document.getElementById('s-desc').innerText = currentRoleData.shortDesc;
-            document.getElementById('s-quote').innerText = currentRoleData.quote;
-
-            // 填入 4 特質
-            let traitsHtml = "";
-            currentRoleData.traits.forEach(t => {
-                traitsHtml += `<div class="s-trait-item"><div class="s-trait-icon">${t.icon}</div><div class="s-trait-name">${t.name}</div><div class="s-trait-sub">${t.sub}</div></div>`;
-            });
-            document.getElementById('s-traits').innerHTML = traitsHtml;
-
-            // 填入 3 欄分析
-            let analysisHtml = `
-                <div class="s-analysis-col s-col-1"><div class="s-col-header">🚩 你的優勢</div><ul>${currentRoleData.pros.map(p=>`<li>${p}</li>`).join('')}</ul></div>
-                <div class="s-analysis-col s-col-2"><div class="s-col-header">⚠️ 可能的挑戰</div><ul>${currentRoleData.cons.map(c=>`<li>${c}</li>`).join('')}</ul></div>
-                <div class="s-analysis-col s-col-3"><div class="s-col-header">💡 適合的行動建議</div><ul>${currentRoleData.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-            `;
-            document.getElementById('s-analysis').innerHTML = analysisHtml;
-
-            const template = document.getElementById('story-canvas-template');
-
-            const canvas = await html2canvas(template, {
-                width: 1080, height: 1920, scale: 1, useCORS: true, backgroundColor: "#111422"
-            });
-
-            canvas.toBlob(async (blob) => {
-                if (!blob) { alert('圖片生成失敗，請稍後重試！'); shareBtn.innerHTML = originalText; shareBtn.disabled = false; return; }
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
 
                 const file = new File([blob], `${currentRoleTitle}_全球移動特質.png`, { type: 'image/png' });
 
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     try {
-<<<<<<< HEAD
                         // ⚡️ 精準修正：移除 JS 動態分享內文中的「論壇」字眼
-=======
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
                         await navigator.share({
                             title: '出發之前，回來之後',
                             text: `我在「出發之前，回來之後」解鎖了移動特質：${currentRoleTitle}！9/5 免費報名參加名人對談！`,
                             files: [file]
                         });
-<<<<<<< HEAD
                     } catch (err) {
                         console.log('使用者取消分享:', err);
                     }
-=======
-                    } catch (err) { console.log('使用者取消分享:', err); }
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
                 } else {
                     const link = document.createElement('a');
                     link.href = URL.createObjectURL(blob);
                     link.download = `${currentRoleTitle}_全球移動特質_Story.png`;
-<<<<<<< HEAD
                     link.click();
                     URL.revokeObjectURL(link.href);
                     alert('已為您下載 1080x1920 高清 Story 圖檔！可以直接上傳至 IG / FB / LINE 限時動態分享！✨');
@@ -606,23 +655,13 @@
 
                 shareBtn.innerHTML = originalText;
                 shareBtn.disabled = false;
-=======
-                    link.click(); URL.revokeObjectURL(link.href);
-                    alert('已為您下載 1080x1920 高清 Story 圖檔！可以直接上傳至 IG / FB / LINE 限時動態分享！✨');
-                }
-                shareBtn.innerHTML = originalText; shareBtn.disabled = false;
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
             }, 'image/png', 0.95);
 
         } catch (error) {
             console.error('Canvas 生成失敗:', error);
             alert('生成圖檔時發生錯誤，請稍後再試。');
-<<<<<<< HEAD
             shareBtn.innerHTML = originalText;
             shareBtn.disabled = false;
-=======
-            shareBtn.innerHTML = originalText; shareBtn.disabled = false;
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
         }
     }
 
@@ -630,25 +669,10 @@
         userPath.push(lastChoice);
         const finalPathKey = userPath.join('');
         
-        let role = {
-            name: "宇宙觀察鳥",
-            imgSrc: "宇宙觀察鳥.png",
-            slogan: "抬頭看見宇宙，<br>也看見更多可能。",
-            shortDesc: "你是天生的觀察者，擅長從宏觀角度看待事物，對未知充滿好奇與想像。你喜歡探索趨勢與本質，用洞察力發現隱藏的連結。",
-            quote: "“ 宇宙很大，行動很小，但每一步，都是探索的意義。 ”",
-            traits: [
-                { icon: "🔭", name: "宏觀視野", sub: "擅長從整題出發，快速掌握全局與趨勢。" },
-                { icon: "🪐", name: "好奇探索", sub: "對新知充滿熱情，喜歡挖掘未知的答案。" },
-                { icon: "✨", name: "連結思維", sub: "善於發現事物之間的關聯，串連想法。" },
-                { icon: "💡", name: "創新啟發", sub: "擁有豐富想像力，能提出獨特觀點與方案。" }
-            ],
-            pros: ["擁有敏銳的觀察力與洞察力", "能快速抓住重點與趨勢", "思維靈活，點子豐富", "喜歡學習與探索新領域"],
-            cons: ["容易想太多，難以聚焦", "可能過度理想化，忽略細節與執行", "興趣廣泛，容易分心"],
-            tips: ["設定重點目標，聚焦在最有價值的方向", "善用筆記與工具記錄整理想法", "與擅長執行的人合作讓想法落地"],
-            desc: "你身上還蘊含著無數未被定義的國際移動潛能與特質。不該被任何單一框架綁架的你，具有宏觀大氣的觀察視野，9/5 務必親自來到名人對談講座現場，跟著大師與專家的真實產業地圖，為自己剖析最務實的跨國接軌與前進方向。"
-        };
+        let title = "";
+        let desc = "";
+        let imgSrc = "";
 
-<<<<<<< HEAD
         switch(finalPathKey) {
             case 'AAA':
                 title = "【 遊牧小鐵 】";
@@ -701,28 +725,18 @@
         document.getElementById('vi-character-card').src = imgSrc;
         document.getElementById('result-title').innerHTML = title;
         document.getElementById('result-desc').innerHTML = desc;
-=======
-        if(finalPathKey === 'AAA') {
-            role.name = "遊牧小鐵"; role.imgSrc = "遊牧小鐵.png";
-            role.slogan = "突破既有框架，<br>用腳步丈量世界。";
-            role.shortDesc = "你體內流淌著不妥協的探險血液，面對陌生環境總能快速融入，摸索出專屬的生存美學。";
-            role.desc = "你體內流淌著不妥協的探險血液，面對全然陌生的未知環境，你總能像『遊牧小鐵』一樣，在文化衝擊與限制中摸索出專屬的生存美學。能快速融入新環境且行動力極強的你，9/5 名人對談將帶你解鎖如何利用這股衝勁挖掘「文化資訊差」，跳脫被動求職框架，在世界的舞台上發展出自由的方向！";
-        }
-
-        currentRoleTitle = `【 ${role.name} 】`;
-        currentRoleData = role;
-
-        document.getElementById('vi-character-card').src = role.imgSrc;
-        document.getElementById('result-title').innerHTML = currentRoleTitle;
-        document.getElementById('result-desc').innerHTML = role.desc;
->>>>>>> a7c45a84b7f08b27d4db55eedf9eb1c9958d4954
         
         document.getElementById('dynamic-venue-display').innerHTML = `<a href="${MAP_QUERY_URL}" target="_blank" style="color: var(--nty-cyan); text-decoration: underline;">${DYNAMIC_VENUE_NAME}</a>`;
         document.getElementById('dynamic-signup-link').href = OFFICIAL_SIGNUP_URL;
 
         if (typeof gtag === 'function') {
-            gtag('event', 'generate_result', { 'event_category': 'Quiz', 'event_label': currentRoleTitle, 'path_key': finalPathKey });
+            gtag('event', 'generate_result', {
+                'event_category': 'Quiz',
+                'event_label': title,
+                'path_key': finalPathKey
+            });
         }
+        
         goNext('screen-result');
     }
 </script>
