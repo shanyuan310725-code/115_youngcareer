@@ -13,12 +13,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>翻轉你的世界地圖 - 全球移動潛能探索</title>
+
+    <!-- 引入 html2canvas 程式庫以實現動態 Story 截圖生成 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
     <style>
         :root {
             /* 莫蘭迪知性文青色彩矩陣 */
             --nty-bg-deep: #0e111a;          
             --nty-purple: #6d28d9;           
-            --nty-cyan: #0d9488;             
+            --nty-cyan: #0d9488;              
             --nty-amber: #d97706;            
             --nty-ink-blue: #1e293b;          
             --nty-border-ink: #334155;        
@@ -299,7 +303,6 @@
         .vi-card-time { font-size: 1.6rem; font-weight: 800; color: #ffffff; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
         .vi-time-tag { background: var(--nty-purple); font-size: 0.85rem; padding: 2px 8px; border-radius: 6px; font-weight: bold; }
         
-        /* 雙欄自適應彈性排版容器樣式（物理防護破版） */
         .vi-card-meta-line { 
             font-size: 0.88rem; 
             color: #cbd5e1; 
@@ -321,7 +324,78 @@
         }
         .vi-dialogue-flow { margin-top: 14px; padding-left: 10px; border-left: 3px solid var(--nty-cyan); }
 
-        /* 📱 行動裝置端與手機寬度微調 */
+        /* 📱 1080x1920 Story 專屬渲染範本 (繪圖離屏畫布) */
+        #story-canvas-template {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            width: 1080px;
+            height: 1920px;
+            background: #0e111a;
+            color: #ffffff;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(217, 119, 6, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 85%, rgba(13, 148, 136, 0.15) 0%, transparent 50%);
+        }
+
+        .story-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 24px;
+        }
+
+        .story-header img { height: 44px; filter: brightness(1.1); }
+        .story-header .story-tag { font-size: 28px; font-weight: bold; color: var(--nty-cyan); letter-spacing: 2px; }
+
+        .story-hero {
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .story-title { font-size: 58px; font-weight: 900; color: var(--nty-amber); margin-bottom: 24px; letter-spacing: 3px; }
+        .story-card-img { width: 680px; height: auto; max-height: 850px; object-fit: contain; border-radius: 24px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8)); }
+
+        .story-desc-box {
+            background: rgba(14, 17, 26, 0.85);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 36px 40px;
+            font-size: 26px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            text-align: justify;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .story-footer {
+            width: 100%;
+            background: linear-gradient(90deg, #b45309, #0f766e);
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .story-footer-text { text-align: left; }
+        .story-footer-text .main { font-size: 32px; font-weight: bold; color: #ffffff; }
+        .story-footer-text .sub { font-size: 22px; color: #f1f5f9; margin-top: 4px; }
+        .story-footer .cta { background: #ffffff; color: #0e111a; font-weight: 900; font-size: 26px; padding: 14px 28px; border-radius: 12px; }
+
         @media (max-width: 480px) {
             body { padding: 12px 6px; }
             #game-container { border-radius: 20px; }
@@ -439,8 +513,8 @@
 
         <div class="action-group animate-delay-2" style="display:flex; flex-direction:column; width:100%; margin-top: 5px;">
             <a id="dynamic-signup-link" href="#" target="_blank" class="btn-vi-gate" onclick="trackSignupClick()">探索完成，免費報名卡位 🎫</a>
-            <button class="btn-vi-share-trigger" onclick="handleShareAction()">
-                <span>分享我的移動特質 🔗</span>
+            <button id="btn-share" class="btn-vi-share-trigger" onclick="handleShareAction()">
+                <span>分享我的移動特質 Story 📸</span>
             </button>
             <button class="btn-vi-retry" onclick="resetGame()">🌀 重返十字路口再測一次</button>
             
@@ -452,14 +526,37 @@
     </div>
 </div>
 
+<!-- 📱 1080x1920 Story 專屬渲染畫布範本 -->
+<div id="story-canvas-template">
+    <div class="story-header">
+        <img src="新譽管理LOGO-1-260x44.png" alt="Logo">
+        <span class="story-tag">翻轉你的世界地圖</span>
+    </div>
+    <div class="story-hero">
+        <div id="story-role-title" class="story-title">【 遊牧小鐵 】</div>
+        <img id="story-card-img" class="story-card-img" src="" alt="角色卡">
+    </div>
+    <div id="story-desc" class="story-desc-box">
+        描述文案...
+    </div>
+    <div class="story-footer">
+        <div class="story-footer-text">
+            <div class="main">9/5 打造帶得走的全球移動力論壇</div>
+            <div class="sub">新莊區農會大會堂｜謝哲青 × 蘇盈如 Sandy</div>
+        </div>
+        <div class="cta">免費報名 🎫</div>
+    </div>
+</div>
+
 <script>
-    /* 🛠️ Facts 終極重構：全變數導回 9/5 新莊區農會大會堂事實，完全斬斷影視專案殘留 */
     const DYNAMIC_VENUE_NAME = "新莊區農會大會堂 (新北市新莊區中正路 80號 4樓)"; 
     const OFFICIAL_SIGNUP_URL = "https://forms.gle/7UvizfQTV8dnPP529";
     const MAP_QUERY_URL = "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E8%8E%8A%E5%8D%80%E8%BE%B2%E6%9C%83%E5%A4%A7%E6%9C%83%E5%A0%82";
 
     let userPath = [];
     let currentRoleTitle = "";
+    let currentRawDesc = "";
+    let currentImgSrc = "";
 
     function goNext(screenId) {
         document.querySelectorAll('.screen').forEach(s => {
@@ -496,7 +593,8 @@
         }
     }
 
-    function handleShareAction() {
+    /* 📸 動態繪製 1080x1920 Story 圖檔並發送分享或備援下載 */
+    async function handleShareAction() {
         if (typeof gtag === 'function') {
             gtag('event', 'click_share', {
                 'event_category': 'Engagement',
@@ -504,20 +602,64 @@
             });
         }
 
-        const baseUrl = window.location.href.split('?')[0];
-        const shareTitle = "翻轉你的世界地圖 - 測驗結果";
-        const shareText = `我在「翻轉你的世界地圖」解鎖了移動特質：${currentRoleTitle}！快來開箱你的全球職人魂，115/9/5 一起免費卡位名人對談，跟著大師與專家解鎖海外職涯！\n講座地點：${DYNAMIC_VENUE_NAME}\n探索連結：`;
+        const shareBtn = document.getElementById('btn-share');
+        const originalText = shareBtn.innerHTML;
+        shareBtn.innerHTML = "<span>🎨 正在生成 Story 圖檔...</span>";
+        shareBtn.disabled = true;
 
-        if (navigator.share) {
-            navigator.share({ title: shareTitle, text: shareText, url: baseUrl })
-            .then(() => console.log('分享成功'))
-            .catch((error) => console.log('取消分享:', error));
-        } else {
-            navigator.clipboard.writeText(`${shareText}\n${baseUrl}`).then(() => {
-                alert('完整特質文案與連結已成功複製到您的剪貼簿！快去貼上分享吧！✨');
-            }).catch(() => {
-                alert('複製連結失敗，請直接複製瀏覽器網址列連結進行分享。');
+        try {
+            document.getElementById('story-role-title').innerText = currentRoleTitle;
+            document.getElementById('story-card-img').src = currentImgSrc;
+            document.getElementById('story-desc').innerHTML = currentRawDesc;
+
+            const template = document.getElementById('story-canvas-template');
+
+            const canvas = await html2canvas(template, {
+                width: 1080,
+                height: 1920,
+                scale: 1,
+                useCORS: true,
+                backgroundColor: "#0e111a"
             });
+
+            canvas.toBlob(async (blob) => {
+                if (!blob) {
+                    alert('圖片生成失敗，請稍後重試！');
+                    shareBtn.innerHTML = originalText;
+                    shareBtn.disabled = false;
+                    return;
+                }
+
+                const file = new File([blob], `${currentRoleTitle}_全球移動特質.png`, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            title: '翻轉你的世界地圖',
+                            text: `我在「翻轉你的世界地圖」解鎖了移動特質：${currentRoleTitle}！9/5 免費報名參加名人對談論壇！`,
+                            files: [file]
+                        });
+                    } catch (err) {
+                        console.log('使用者取消分享:', err);
+                    }
+                } else {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = `${currentRoleTitle}_全球移動特質_Story.png`;
+                    link.click();
+                    URL.revokeObjectURL(link.href);
+                    alert('已為您下載 1080x1920 高清 Story 圖檔！可以直接上傳至 IG / FB / LINE 限時動態分享！✨');
+                }
+
+                shareBtn.innerHTML = originalText;
+                shareBtn.disabled = false;
+            }, 'image/png', 0.95);
+
+        } catch (error) {
+            console.error('Canvas 生成失敗:', error);
+            alert('生成圖檔時發生錯誤，請稍後再試。');
+            shareBtn.innerHTML = originalText;
+            shareBtn.disabled = false;
         }
     }
 
@@ -545,13 +687,12 @@
             case 'ABA':
                 title = "【 築路小狐 】";
                 imgSrc = "築路小狐.png";
-                /* ⚡️ 終極自檢修正：徹底掃除「金鐘大師」字眼 */
                 desc = "幕後低調、沉穩，擁有極其扎實且深厚的人文底蘊，堅信知識與眼界累積的力量。你就像『築路小狐』，務實行動、不只想像未來，更重視當下能做的具體細節，一步步搭建穩固的道路。9/5 來到現場近距離傾聽前輩博覽群書、行走五大洲的移動歷程，你將開箱如何把看似無用的文化體驗，提煉為跨國發展時使用最堅固的個人硬實力。";
                 break;
                 
             case 'ABB':
                 title = "【 轉譯小龍 】";
-                imgSrc = "轉译小龍.png"; 
+                imgSrc = "轉譯小龍.png"; 
                 desc = "你擁有天生的數位敘事力與敏銳的觀察眼界，能將複雜的資訊轉化為清晰易懂的內容。你就像『轉譯小龍』，擅長彈性整合，即使在資訊量處在超載時也能保持能量與創造力。9/5 來到名人對談講座，跟著前輩們一起探討如何憑藉國際視野與跨界整合，在瀚海的國際職涯地圖中精準定位。";
                 break;
                 
@@ -576,11 +717,13 @@
         }
 
         currentRoleTitle = title; 
+        currentRawDesc = desc;
+        currentImgSrc = imgSrc;
+
         document.getElementById('vi-character-card').src = imgSrc;
         document.getElementById('result-title').innerHTML = title;
         document.getElementById('result-desc').innerHTML = desc;
         
-        /* 🗺️ 修正置換：此處動態渲染絕對不再塞入「📌 地點：」標籤，徹底斬斷圖示與文字重複的 Bug！ */
         document.getElementById('dynamic-venue-display').innerHTML = `<a href="${MAP_QUERY_URL}" target="_blank" style="color: var(--nty-cyan); text-decoration: underline;">${DYNAMIC_VENUE_NAME}</a>`;
         document.getElementById('dynamic-signup-link').href = OFFICIAL_SIGNUP_URL;
 
