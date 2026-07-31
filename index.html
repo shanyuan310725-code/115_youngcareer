@@ -392,7 +392,7 @@
         }
 
         .story-footer-text { text-align: left; }
-        .story-footer-text .main { font-size: 32px; font-weight: bold; color: #ffffff; }
+        .story-footer-text .main { font-size: 28px; font-weight: bold; color: #ffffff; }
         .story-footer-text .sub { font-size: 22px; color: #f1f5f9; margin-top: 4px; }
         .story-footer .cta { background: #ffffff; color: #0e111a; font-weight: 900; font-size: 26px; padding: 14px 28px; border-radius: 12px; }
 
@@ -541,7 +541,8 @@
     </div>
     <div class="story-footer">
         <div class="story-footer-text">
-            <div class="main">9/5 打造帶得走的全球移動力論壇</div>
+            <!-- ⚡️ 精準修正：移除「論壇」殘留，正確呈現活動標題 -->
+            <div class="main">出發之前，回來之後：把旅外經歷，轉化成職涯優勢</div>
             <div class="sub">新莊區農會大會堂｜謝哲青 × 蘇盈如 Sandy</div>
         </div>
         <div class="cta">免費報名 🎫</div>
@@ -636,7 +637,7 @@
                     try {
                         await navigator.share({
                             title: '翻轉你的世界地圖',
-                            text: `我在「翻轉你的世界地圖」解鎖了移動特質：${currentRoleTitle}！9/5 免費報名參加名人對談論壇！`,
+                            text: `我在「翻轉你的世界地圖」解鎖了移動特質：${currentRoleTitle}！9/5 免費報名參加對談！`,
                             files: [file]
                         });
                     } catch (err) {
