@@ -502,7 +502,8 @@
                 </div>
                 
                 <div class="vi-dialogue-flow">
-                    <strong style="color:var(--nty-amber); font-size:0.92rem;">翻轉你的世界地圖！打造帶得走的全球移動力</strong><br>
+                    <!-- ⚡️ 精準修正：移除看板標題內「論壇」字眼 -->
+                    <strong style="color:var(--nty-amber); font-size:0.92rem;">出發之前，回來之後：把旅外經歷，轉化成職涯優勢</strong><br>
                     <div style="font-size:0.78rem; color:#cbd5e1; margin-top:6px; line-height:1.5;">
                         <strong>對談講者：</strong>謝哲青 × 蘇盈如 Sandy<br>
                         <strong>講座主持：</strong>Shine 紀冠宇
@@ -530,7 +531,7 @@
 <div id="story-canvas-template">
     <div class="story-header">
         <img src="新譽管理LOGO-1-260x44.png" alt="Logo">
-        <span class="story-tag">翻轉你的世界地圖</span>
+        <span class="story-tag">出發之前，回來之後</span>
     </div>
     <div class="story-hero">
         <div id="story-role-title" class="story-title">【 遊牧小鐵 】</div>
@@ -541,7 +542,6 @@
     </div>
     <div class="story-footer">
         <div class="story-footer-text">
-            <!-- ⚡️ 精準修正：移除「論壇」殘留，正確呈現活動標題 -->
             <div class="main">出發之前，回來之後：把旅外經歷，轉化成職涯優勢</div>
             <div class="sub">新莊區農會大會堂｜謝哲青 × 蘇盈如 Sandy</div>
         </div>
@@ -635,9 +635,10 @@
 
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     try {
+                        // ⚡️ 精準修正：移除 JS 動態分享內文中的「論壇」字眼
                         await navigator.share({
-                            title: '翻轉你的世界地圖',
-                            text: `我在「翻轉你的世界地圖」解鎖了移動特質：${currentRoleTitle}！9/5 免費報名參加對談！`,
+                            title: '出發之前，回來之後',
+                            text: `我在「出發之前，回來之後」解鎖了移動特質：${currentRoleTitle}！9/5 免費報名參加名人對談！`,
                             files: [file]
                         });
                     } catch (err) {
